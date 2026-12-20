@@ -1,84 +1,325 @@
 @import "tailwindcss";
 
-@custom-variant hover (&:hover);
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk/space-grotesk-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans/dm-sans-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn/vazirmatn-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Temporary compatibility name for components that will be redesigned later. */
+@font-face {
+  font-family: "geo";
+  src: url("/fonts/dm-sans/dm-sans-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 :root {
-  --background: #fcfcfc;
+  --background: #f4f5f7;
+  --foreground: #111724;
+  --muted: #59616e;
+  --accent: #ff2d91;
+  --accent-dark: #9b004c;
   --surface: #ffffff;
-  --surface-secondary: #f4f3f8;
+  --surface-muted: #e8eaf0;
+  --border: #cbd0d9;
 
-  --primary: #5b3ac7;
-  --primary-hover: #3e2787;
-  --primary-soft: #eee9fc;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-persian: "Vazirmatn", sans-serif;
 
-  --text-primary: #151326;
-  --text-secondary: #68657a;
-  --text-muted: #9793a5;
+  --layout-max-width: 90rem;
+  --layout-page-gutter: 1.4375rem;
+  --layout-section-space: clamp(5rem, 9vw, 9rem);
+  --radius-standard: 2.5625rem;
 
-  --border: #e7e4ee;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: clamp(2.5rem, 5vw, 5rem);
+  --space-3xl: clamp(4rem, 8vw, 8rem);
 
-  --accent-pink: #f2b5d2;
-  --accent-orange: #ff8a1d;
-  --accent-yellow: #ffe34f;
-  --accent-blue: #afe9f5;
+  --text-display: clamp(3rem, 7vw, 7.5rem);
+  --text-heading-1: clamp(2.5rem, 5vw, 5rem);
+  --text-heading-2: clamp(2rem, 3.5vw, 3.75rem);
+  --text-heading-3: clamp(1.5rem, 2.25vw, 2.25rem);
+  --text-body-lg: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-body: 1rem;
+  --text-label: 0.8125rem;
+  --text-meta: 0.75rem;
+
+  --leading-display: 0.96;
+  --leading-heading: 1.08;
+  --leading-body: 1.65;
+  --leading-persian: 1.9;
+
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 200ms;
+  --motion-normal: 350ms;
+  --motion-slow: 750ms;
 
   color-scheme: light;
 }
-.dark {
-  --background: #11101a;
-  --surface: #1a1826;
-  --surface-secondary: #242134;
 
-  --primary: #7c60e5;
-  --primary-hover: #9279ef;
-  --primary-soft: #2c234d;
-
-  --text-primary: #f7f6fc;
-  --text-secondary: #bbb7ca;
-  --text-muted: #88849a;
-
-  --border: #343047;
-
-  --accent-pink: #f2b5d2;
-  --accent-orange: #ff9a3d;
-  --accent-yellow: #ffe45e;
-  --accent-blue: #8bdbea;
-
-  color-scheme: dark;
+@media (min-width: 48rem) {
+  :root {
+    --layout-page-gutter: clamp(1.75rem, 6.35vw, 6.25rem);
+  }
 }
+
 @theme inline {
   --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
   --color-surface: var(--surface);
-  --color-surface-secondary: var(--surface-secondary);
-
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-soft: var(--primary-soft);
-
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-
+  --color-surface-muted: var(--surface-muted);
   --color-border: var(--border);
 
-  --color-accent-pink: var(--accent-pink);
-  --color-accent-orange: var(--accent-orange);
-  --color-accent-yellow: var(--accent-yellow);
-  --color-accent-blue: var(--accent-blue);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+  --font-persian: var(--font-persian);
+
+  --radius-standard: var(--radius-standard);
+  --ease-standard: var(--motion-ease);
+
+  /* Legacy semantic aliases keep existing sections functional until redesign. */
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent-dark);
+  --color-primary-soft: var(--surface-muted);
+  --color-text-primary: var(--foreground);
+  --color-text-secondary: var(--muted);
+  --color-text-muted: var(--muted);
+  --color-accent-pink: var(--accent);
 }
-html {
-  background-color: var(--background);
-  color: var(--text-primary);
+
+@layer base {
+  html {
+    min-width: 20rem;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-width: 20rem;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+
+  #root {
+    min-height: 100vh;
+    isolation: isolate;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+  }
+
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    color: var(--foreground);
+    font-family: var(--font-body);
+    line-height: 1.25;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  :focus-visible {
+    outline: 0.125rem solid var(--accent);
+    outline-offset: 0.1875rem;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  html[lang="fa"] body,
+  html[lang="fa"] :where(button, input, textarea, select) {
+    font-family: var(--font-persian);
+  }
+
+  html[lang="fa"] :where(h1, h2, h3, h4, h5, h6, p, a, span, li, label) {
+    font-family: var(--font-persian);
+    letter-spacing: normal;
+  }
+
+  html[lang="fa"] :where(p, li) {
+    line-height: var(--leading-persian);
+  }
 }
-body {
-  margin: 0;
-  padding: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background-color: var(--background);
-  color: var(--text-primary);
+
+@layer components {
+  .site-container {
+    width: min(100%, var(--layout-max-width));
+    margin-inline: auto;
+    padding-inline: var(--layout-page-gutter);
+  }
+
+  .section-space {
+    padding-block: var(--layout-section-space);
+  }
+
+  .type-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 400;
+    line-height: var(--leading-display);
+    letter-spacing: -0.035em;
+  }
+
+  .type-heading-1 {
+    font-family: var(--font-display);
+    font-size: var(--text-heading-1);
+    font-weight: 400;
+    line-height: var(--leading-heading);
+    letter-spacing: -0.025em;
+  }
+
+  .type-heading-2 {
+    font-family: var(--font-display);
+    font-size: var(--text-heading-2);
+    font-weight: 400;
+    line-height: var(--leading-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .type-heading-3 {
+    font-family: var(--font-display);
+    font-size: var(--text-heading-3);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .type-body-lg {
+    font-family: var(--font-body);
+    font-size: var(--text-body-lg);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+
+  .type-section-label {
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .type-meta {
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  html[lang="fa"] :where(
+      .type-display,
+      .type-heading-1,
+      .type-heading-2,
+      .type-heading-3,
+      .type-body-lg,
+      .type-body,
+      .type-section-label,
+      .type-meta
+    ) {
+    font-family: var(--font-persian);
+    letter-spacing: normal;
+    line-height: var(--leading-persian);
+  }
+
+  html[lang="fa"] .type-section-label {
+    text-transform: none;
+  }
 }
-@font-face {
-    font-family: geo;
-    src: url(/fonts/Geomini-VariableFont_wght.ttf);
-     font-display: swap;
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
