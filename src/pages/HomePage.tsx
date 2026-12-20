@@ -6,17 +6,16 @@ import Contact from "@/components/sections/Contact/Contact";
 
 function HomePage() {
   return (
-   <main className="bg-white">
-      <div className="relative overflow-hidden ">
+    <div className="bg-background">
+      <div className="relative overflow-hidden">
         <Hero />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
-        <Contact/>
+        <Contact />
       </div>
-    </main>
+    </div>
   );
 }
-
 
 export default HomePage;

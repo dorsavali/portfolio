@@ -16,9 +16,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-white px-4 pb-10 font-[geo] sm:px-6 sm:py-24 lg:py-5 lg:px-8"
+      className="bg-white pb-10 font-[geo] sm:py-24 lg:py-5"
     >
-      <div className="mx-auto max-w-[1200px]">
+      <div className="site-container">
         <div className="relative overflow-hidden rounded-[36px] bg-primary px-6 py-16 text-center text-white sm:px-10 sm:py-20 lg:px-20 lg:py-10">
           <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-white/10 blur-[90px]" />
           <div className="pointer-events-none absolute -bottom-28 -right-20 h-72 w-72 rounded-full bg-white/10 blur-[100px]" />

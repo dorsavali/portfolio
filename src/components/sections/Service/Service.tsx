@@ -5,7 +5,7 @@ import ServiceCard from "./ServiceCard";
 export default function Services() {
   return (
     <section id="services" className="bg-background py-10 sm:py-24 lg:py-10">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}

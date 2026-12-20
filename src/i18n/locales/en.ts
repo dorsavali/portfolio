@@ -1,5 +1,6 @@
 const en = {
   "language.name": "English",
+  "language.selectorLabel": "Select language",
   "navigation.home": "Home",
   "navigation.services": "Services",
   "navigation.projects": "Projects",
@@ -11,6 +12,30 @@ const en = {
   "actions.viewProjects": "View projects",
   "actions.contactMe": "Contact me",
   "actions.downloadCv": "Download CV",
+  "hero.headlineLine1": "Full-Stack",
+  "hero.headlineLine2": "Developer",
+  "hero.description": "I build websites and apps people actually use.",
+  "hero.viewProjects": "View selected projects",
+  "hero.contact": "Contact",
+  "hero.monogramLabel": "Interact with the Dorsa monogram",
+  "work.heading": "Selected projects",
+  "work.viewProject": "View project",
+  "work.closeProject": "Close project",
+  "work.technologies": "Technologies",
+  "work.visitWebsite": "Visit website",
+  "work.androidApk": "Android APK",
+  "work.previewUnavailable": "Project preview unavailable",
+  "about.heading": "About me",
+  "about.copy":
+    "I turn complex workflows into clear, practical interfaces — and build the logic that makes them work. My experience spans web applications, dashboards and mobile apps.",
+  "about.stackHeading": "Tech stack",
+  "about.filterAll": "All",
+  "about.filterFrontend": "Frontend",
+  "about.filterApplication": "Application",
+  "about.filterMobile": "Mobile",
+  "about.filterTools": "Tools",
+  "about.filterGroupLabel": "Filter technologies",
+  "about.technologyListLabel": "Displayed technologies",
 } as const;
 
 export type MessageKey = keyof typeof en;

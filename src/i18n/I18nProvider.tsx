@@ -18,6 +18,11 @@ const STORAGE_KEY = "portfolio-locale";
 function getInitialLocale(): Locale {
   if (typeof window === "undefined") return defaultLocale;
 
+  const requestedLocale = new URLSearchParams(window.location.search).get(
+    "lang",
+  );
+  if (isLocale(requestedLocale)) return requestedLocale;
+
   const storedLocale = window.localStorage.getItem(STORAGE_KEY);
   return isLocale(storedLocale) ? storedLocale : defaultLocale;
 }

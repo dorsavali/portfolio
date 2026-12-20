@@ -1,5 +1,4 @@
 import { ArrowUp, Mail } from "lucide-react";
-import Container from "../common/Container";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -10,9 +9,8 @@ export default function Footer() {
   };
 
   return (
-    <Container>
-      <footer className="bg-primary text-white">
-      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-12 px-6 py-8 md:flex-row md:items-end lg:px-10">
+    <footer className="bg-primary text-white">
+      <div className="site-container flex flex-col justify-between gap-12 py-8 md:flex-row md:items-end">
         <div>
 
           <h2 className="mt-6 text-xl font-medium sm:text-4xl font-[geo]">
@@ -53,6 +51,5 @@ export default function Footer() {
         <ArrowUp className="h-6 w-6" />
       </button>
     </footer>
-    </Container>
   );
 }

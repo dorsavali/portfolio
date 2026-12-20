@@ -10,7 +10,7 @@ function Container({
   className = "",
 }: ContainerProps) {
   return (
-    <div className={`mx-auto w-full max-w-[var(--layout-max-width)] ${className}`}>
+    <div className={`site-container ${className}`}>
       {children}
     </div>
   );
