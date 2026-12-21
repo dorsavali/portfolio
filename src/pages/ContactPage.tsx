@@ -8,7 +8,7 @@ function Contact() {
     <main className="min-h-screen bg-background px-5 py-10 sm:px-8 lg:px-16">
 
   <Helmet>
-    <title>Contact | Dorsa Valli</title>
+    <title>Dorsa Valli</title>
 
     <meta
       name="description"

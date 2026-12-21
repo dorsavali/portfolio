@@ -16,7 +16,7 @@ function About() {
   return (
     <main className="min-h-screen bg-background px-5 py-10 sm:px-8 lg:px-16">
       <Helmet>
-        <title>About | Dorsa Valli</title>
+        <title>Dorsa Valli</title>
 
         <meta
           name="description"

@@ -5,7 +5,7 @@ function ServicesPage() {
   return (
     <main className="bg-white">
       <Helmet>
-        <title>Services | Dorsa Valli</title>
+        <title>Dorsa Valli</title>
 
         <meta
           name="description"

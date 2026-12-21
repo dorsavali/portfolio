@@ -6,19 +6,19 @@ const metadata: Record<
   { title: string; description: string; ogLocale: string }
 > = {
   en: {
-    title: "Dorsa Valli — Full-Stack Developer",
+    title: "Dorsa Valli",
     description:
       "Full-stack developer building practical websites, web applications, dashboards, and mobile apps. Explore selected projects and technologies.",
     ogLocale: "en_US",
   },
   de: {
-    title: "Dorsa Valli — Full-Stack-Entwicklerin",
+    title: "Dorsa Valli",
     description:
       "Full-Stack-Entwicklerin für praktische Websites, Webanwendungen, Dashboards und mobile Apps. Entdecken Sie ausgewählte Projekte und Technologien.",
     ogLocale: "de_DE",
   },
   fa: {
-    title: "دورسا ولی — توسعه‌دهنده فول‌استک",
+    title: "Dorsa Valli",
     description:
       "توسعه‌دهنده فول‌استک وب‌سایت‌ها، وب‌اپلیکیشن‌ها، داشبوردها و اپلیکیشن‌های موبایل. پروژه‌های منتخب و تکنولوژی‌ها را ببینید.",
     ogLocale: "fa_IR",

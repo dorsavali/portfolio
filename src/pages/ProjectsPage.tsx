@@ -10,7 +10,7 @@ function Projects() {
     <main className="bg-background py-10 sm:py-24 lg:py-10">
 
   <Helmet>
-    <title>Projects | Dorsa Valli</title>
+    <title>Dorsa Valli</title>
 
     <meta
       name="description"
