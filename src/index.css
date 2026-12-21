@@ -224,12 +224,11 @@
   }
 
   html[lang="fa"] body,
-  html[lang="fa"] :where(button, input, textarea, select) {
+  html[lang="fa"] body * {
     font-family: var(--font-persian);
   }
 
-  html[lang="fa"] :where(h1, h2, h3, h4, h5, h6, p, a, span, li, label) {
-    font-family: var(--font-persian);
+  html[lang="fa"] body * {
     letter-spacing: normal;
   }
 
