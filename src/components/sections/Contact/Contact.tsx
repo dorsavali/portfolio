@@ -64,6 +64,7 @@ export default function Contact() {
         </h2>
         <ContactActions
           emailLabel={t("contact.emailMe")}
+          linkedinLabel={t("social.linkedin")}
           onInteraction={pulsePeriod}
         />
       </div>

@@ -48,6 +48,8 @@ const de = {
   "contact.emailCopied": "E-Mail-Adresse kopiert",
   "contact.copyError":
     "Kopieren fehlgeschlagen. Nutzen Sie den E-Mail-Link.",
+  "social.github": "GitHub",
+  "social.linkedin": "LinkedIn",
   "footer.email": "E-Mail",
   "footer.backToTop": "Nach oben",
   "footer.socialLinks": "Soziale Links",

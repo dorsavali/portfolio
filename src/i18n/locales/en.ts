@@ -44,6 +44,8 @@ const en = {
   "contact.copyEmail": "Copy email address",
   "contact.emailCopied": "Email copied",
   "contact.copyError": "Could not copy. Use the Email me link.",
+  "social.github": "GitHub",
+  "social.linkedin": "LinkedIn",
   "footer.email": "Email",
   "footer.backToTop": "Back to top",
   "footer.socialLinks": "Social links",

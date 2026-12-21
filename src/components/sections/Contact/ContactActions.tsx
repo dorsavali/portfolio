@@ -1,10 +1,12 @@
 interface ContactActionsProps {
   emailLabel: string;
+  linkedinLabel: string;
   onInteraction: () => void;
 }
 
 export default function ContactActions({
   emailLabel,
+  linkedinLabel,
   onInteraction,
 }: ContactActionsProps) {
   return (
@@ -25,7 +27,7 @@ export default function ContactActions({
         onMouseEnter={onInteraction}
         onFocus={onInteraction}
       >
-        LinkedIn
+        {linkedinLabel}
       </a>
     </div>
   );

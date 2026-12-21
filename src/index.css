@@ -17,8 +17,8 @@
 }
 
 @font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/vazirmatn/vazirmatn-variable.woff2") format("woff2");
+  font-family: "Estedad";
+  src: url("/fonts/estedad/estedad-variable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -45,7 +45,7 @@
 
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "DM Sans", sans-serif;
-  --font-persian: "Vazirmatn", sans-serif;
+  --font-persian: "Estedad", sans-serif;
 
   --gutter: clamp(1.75rem, 6.35vw, 6.25rem);
   --container-width: 90rem;

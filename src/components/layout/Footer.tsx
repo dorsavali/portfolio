@@ -11,14 +11,14 @@ export default function Footer() {
 
         <nav className="footer-socials" aria-label={t("footer.socialLinks")}>
           <a href="https://github.com/Dorsavali" target="_blank" rel="noreferrer">
-            GitHub
+            {t("social.github")}
           </a>
           <a
             href="https://www.linkedin.com/in/dorsavalli/"
             target="_blank"
             rel="noreferrer"
           >
-            LinkedIn
+            {t("social.linkedin")}
           </a>
           <a href="mailto:dorsavalli.dev@gmail.com">{t("footer.email")}</a>
         </nav>
