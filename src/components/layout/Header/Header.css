@@ -136,6 +136,11 @@
   font-weight: 400;
 }
 
+.language-dropdown__label[lang="fa"] {
+  font-family: var(--font-persian);
+  letter-spacing: normal;
+}
+
 .language-dropdown__selected-dot {
   width: 0.4375rem;
   height: 0.4375rem;

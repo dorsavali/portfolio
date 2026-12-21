@@ -164,7 +164,11 @@ export default function LanguageDropdown() {
               <span className="language-dropdown__code">
                 {localeCodes[optionLocale]}
               </span>
-              <span className="language-dropdown__label">
+              <span
+                className="language-dropdown__label"
+                lang={optionLocale}
+                dir={localeMeta[optionLocale].direction}
+              >
                 {localeMeta[optionLocale].label}
               </span>
               <span
