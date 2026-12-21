@@ -33,7 +33,7 @@ const en = {
   "about.stackHeading": "Tech stack",
   "about.filterAll": "All",
   "about.filterFrontend": "Frontend",
-  "about.filterApplication": "Application",
+  "about.filterApplication": "Backend",
   "about.filterMobile": "Mobile",
   "about.filterTools": "Tools",
   "about.filterGroupLabel": "Filter technologies",

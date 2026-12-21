@@ -42,7 +42,7 @@ const fa = {
   "about.stackHeading": "تکنولوژی‌ها",
   "about.filterAll": "همه",
   "about.filterFrontend": "فرانت‌اند",
-  "about.filterApplication": "اپلیکیشن",
+  "about.filterApplication": "بک‌اند",
   "about.filterMobile": "موبایل",
   "about.filterTools": "ابزارها",
   "about.filterGroupLabel": "دسته‌بندی تکنولوژی‌ها",

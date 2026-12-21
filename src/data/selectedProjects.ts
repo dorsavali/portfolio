@@ -20,11 +20,70 @@ export interface SelectedProject {
 
 export const selectedProjects: SelectedProject[] = [
   {
+    id: "cake-cloud",
+    title: { en: "Cake Cloud", de: "Cake Cloud", fa: "Cake Cloud" },
+    category: {
+      en: "Full-stack e-commerce platform",
+      de: "Full-Stack-E-Commerce-Plattform",
+      fa: "پلتفرم فول‌استک فروشگاهی",
+    },
+    description: {
+      en: "A responsive e-commerce experience for an Australian artisan bakery, translated from Figma into reusable interfaces with a Node.js backend and Cloudflare deployment.",
+      de: "Ein responsives E-Commerce-Erlebnis für eine australische Handwerksbäckerei – von Figma in wiederverwendbare Oberflächen übertragen, mit Node.js-Backend und Cloudflare-Deployment.",
+      fa: "تجربه‌ای واکنش‌گرا برای فروشگاه آنلاین یک شیرینی‌پزی استرالیایی؛ پیاده‌سازی‌شده از روی فیگما با رابط‌های قابل استفاده مجدد، بک‌اند Node.js و استقرار روی Cloudflare.",
+    },
+    image: "/images/projects/cake-cloud-mockup.png",
+    imageAlt: {
+      en: "Cake Cloud website shown on desktop and mobile devices",
+      de: "Cake-Cloud-Website auf Desktop- und Mobilgeräten",
+      fa: "وب‌سایت Cake Cloud در نمای دسکتاپ و موبایل",
+    },
+    backgroundColor: "#E9DFD1",
+    technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Cloudflare",
+    ],
+    liveUrl: "https://cake-cloud.com.au/",
+    liveAction: "website",
+  },
+  {
+    id: "aftab-darvishi",
+    title: {
+      en: "Aftab Darvishi",
+      de: "Aftab Darvishi",
+      fa: "Aftab Darvishi",
+    },
+    category: {
+      en: "Composer portfolio website",
+      de: "Portfolio-Website für eine Komponistin",
+      fa: "وب‌سایت پورتفولیوی آهنگساز",
+    },
+    description: {
+      en: "An immersive, responsive portfolio for composer Aftab Darvishi, bringing works, concerts, video and biography together in a cinematic interface with integrated audio playback.",
+      de: "Ein immersives, responsives Portfolio für die Komponistin Aftab Darvishi, das Werke, Konzerte, Videos und Biografie in einer filmischen Oberfläche mit integrierter Audiowiedergabe vereint.",
+      fa: "پورتفولیویی فراگیر و واکنش‌گرا برای آفتاب درویشی که آثار، کنسرت‌ها، ویدئوها و زندگی‌نامه را در رابطی سینمایی با پخش صوت یکپارچه ارائه می‌کند.",
+    },
+    image: "/images/projects/aftab-mockup.png",
+    imageAlt: {
+      en: "Aftab Darvishi composer website shown on desktop and mobile devices",
+      de: "Website der Komponistin Aftab Darvishi auf Desktop- und Mobilgeräten",
+      fa: "وب‌سایت آفتاب درویشی در نمای دسکتاپ و موبایل",
+    },
+    backgroundColor: "#D9DADD",
+    technologies: ["React", "TypeScript", "CSS", "Web Audio API"],
+    liveUrl: "https://aftabdarvishi.com/",
+    liveAction: "website",
+  },
+  {
     id: "oem-admin-dashboard",
     title: {
       en: "OEM Admin Dashboard",
       de: "OEM Admin-Dashboard",
-      fa: "داشبورد مدیریت OEM",
+      fa: "OEM Admin Dashboard",
     },
     category: {
       en: "Enterprise dashboard redesign",
@@ -104,35 +163,11 @@ export const selectedProjects: SelectedProject[] = [
     liveAction: "website",
   },
   {
-    id: "ai-stack",
-    title: { en: "AI Stack", de: "AI Stack", fa: "AI Stack" },
-    category: {
-      en: "AI tools landing page",
-      de: "Landingpage für KI-Tools",
-      fa: "لندینگ‌پیج ابزارهای هوش مصنوعی",
-    },
-    description: {
-      en: "A responsive landing page that presents an AI platform, its tools and services through structured content and a focused interface.",
-      de: "Eine responsive Landingpage, die eine KI-Plattform, ihre Tools und Services mit klar strukturierten Inhalten präsentiert.",
-      fa: "لندینگ‌پیجی واکنش‌گرا برای معرفی پلتفرم، ابزارها و خدمات هوش مصنوعی با محتوای ساختاریافته و رابطی متمرکز.",
-    },
-    image: "/images/projects/aistack.webp",
-    imageAlt: {
-      en: "AI Stack landing page interface",
-      de: "Oberfläche der AI-Stack-Landingpage",
-      fa: "رابط لندینگ‌پیج AI Stack",
-    },
-    backgroundColor: "#E3DDEB",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    liveUrl: "https://aistack.dorsavalli.com/",
-    liveAction: "website",
-  },
-  {
     id: "ecommerce-practice",
     title: {
       en: "E-commerce practice project",
       de: "E-Commerce-Übungsprojekt",
-      fa: "پروژه تمرینی فروشگاه آنلاین",
+      fa: "E-commerce practice project",
     },
     category: {
       en: "Responsive e-commerce website",
@@ -144,7 +179,7 @@ export const selectedProjects: SelectedProject[] = [
       de: "Eine von Digikala inspirierte responsive E-Commerce-Oberfläche mit Kategorien, Slidern, Empfehlungen sowie Desktop- und Mobilnavigation.",
       fa: "رابط فروشگاهی واکنش‌گرا با الهام از دیجی‌کالا، شامل دسته‌بندی محصولات، اسلایدرها، پیشنهادها و ناوبری دسکتاپ و موبایل.",
     },
-    image: "/images/projects/digikala.webp",
+    image: "/images/projects/digikala-mockup.png",
     imageAlt: {
       en: "E-commerce practice project interface",
       de: "Oberfläche des E-Commerce-Übungsprojekts",
@@ -155,32 +190,5 @@ export const selectedProjects: SelectedProject[] = [
     liveUrl: "https://digikala.dorsavalli.com/",
     githubUrl: "https://github.com/Dorsavali/Digikala",
     liveAction: "website",
-  },
-  {
-    id: "personal-portfolio",
-    title: {
-      en: "Personal portfolio",
-      de: "Persönliches Portfolio",
-      fa: "پورتفولیوی شخصی",
-    },
-    category: {
-      en: "Personal portfolio website",
-      de: "Persönliche Portfolio-Website",
-      fa: "وب‌سایت پورتفولیوی شخصی",
-    },
-    description: {
-      en: "A responsive portfolio for presenting selected work, technical skills and professional experience through a clear, interactive interface.",
-      de: "Ein responsives Portfolio zur Präsentation ausgewählter Arbeiten, technischer Fähigkeiten und beruflicher Erfahrung in einer klaren, interaktiven Oberfläche.",
-      fa: "پورتفولیویی واکنش‌گرا برای نمایش پروژه‌های منتخب، مهارت‌های فنی و تجربه حرفه‌ای در یک رابط روشن و تعاملی.",
-    },
-    image: "/images/projects/portfolio.webp",
-    imageAlt: {
-      en: "Personal portfolio website interface",
-      de: "Oberfläche der persönlichen Portfolio-Website",
-      fa: "رابط وب‌سایت پورتفولیوی شخصی",
-    },
-    backgroundColor: "#E2DFE9",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    githubUrl: "https://github.com/Dorsavali/portfolio",
   },
 ];

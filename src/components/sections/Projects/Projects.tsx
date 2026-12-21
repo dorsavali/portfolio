@@ -138,7 +138,7 @@ export default function Projects() {
   };
 
   const handlePreview = (index: number) => {
-    if (!isMobile && expandedProject === null) setActiveProject(index);
+    if (!isMobile) setActiveProject(index);
   };
 
   const handleSelect = (index: number) => {

@@ -36,7 +36,7 @@ const de = {
   "about.stackHeading": "Technologien",
   "about.filterAll": "Alle",
   "about.filterFrontend": "Frontend",
-  "about.filterApplication": "Anwendungen",
+  "about.filterApplication": "Backend",
   "about.filterMobile": "Mobile",
   "about.filterTools": "Werkzeuge",
   "about.filterGroupLabel": "Technologien filtern",

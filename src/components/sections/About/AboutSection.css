@@ -179,6 +179,7 @@
   max-width: none;
   font-family: var(--font-persian);
   font-size: clamp(1.375rem, 2.18vw, 1.9375rem);
+  font-weight: 550;
   line-height: 1.75;
   letter-spacing: 0;
 }
@@ -187,6 +188,10 @@
 [lang="fa"] .stack-heading,
 [lang="fa"] .stack-filter {
   font-family: var(--font-persian);
+}
+
+[lang="fa"] .about > .section-label {
+  font-weight: 600;
 }
 
 [dir="rtl"] .stack-filter {

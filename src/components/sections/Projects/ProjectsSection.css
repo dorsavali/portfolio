@@ -125,9 +125,13 @@
 }
 
 [lang="fa"] .project-name {
-  font-size: clamp(0.9375rem, 1.85vw, 1.6875rem);
-  line-height: 1.65;
-  letter-spacing: 0;
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -0.052em;
+  unicode-bidi: isolate;
 }
 
 .project-chevron.mobile-chevron {
@@ -182,13 +186,12 @@
 .stage-slide img,
 .project-art img {
   display: block;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   min-height: 0;
-  max-width: 100%;
-  max-height: 100%;
   border-radius: var(--work-radius);
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   filter: drop-shadow(0 0.8125rem 0.9375rem rgb(17 23 36 / 9%));
 }
 
@@ -412,9 +415,15 @@
   font-family: var(--font-persian);
 }
 
+[lang="fa"] .details-description,
+[lang="fa"] .details-tech h3 {
+  font-family: var(--font-persian);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
 [lang="fa"] .details-description {
   line-height: 1.9;
-  letter-spacing: 0;
 }
 
 [dir="rtl"] .details-transition {
@@ -515,8 +524,8 @@
 
   [lang="fa"] .project-name,
   [lang="fa"] .project-trigger.is-current .project-name {
-    font-size: clamp(0.9375rem, 4vw, 1.4375rem);
-    line-height: 1.55;
+    font-size: clamp(1.0625rem, 4.7vw, 1.625rem);
+    line-height: 1.13;
   }
 
   [lang="fa"] .project-category {
