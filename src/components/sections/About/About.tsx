@@ -48,7 +48,7 @@ export default function About() {
         <div
           className={`stack-reveal reveal${isInView ? " in-view" : ""}`}
         >
-          <TechStack />
+          <TechStack isInView={isInView} />
         </div>
       </div>
     </section>

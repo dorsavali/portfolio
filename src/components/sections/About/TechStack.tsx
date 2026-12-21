@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n";
 import StackFilters from "./StackFilters";
 import TechnologyList from "./TechnologyList";
 
-export default function TechStack() {
+export default function TechStack({ isInView }: { isInView: boolean }) {
   const { t } = useI18n();
   const [activeFilter, setActiveFilter] = useState<StackFilter>("all");
 
@@ -41,6 +41,7 @@ export default function TechStack() {
           activeFilter={activeFilter}
           ariaLabel={t("about.technologyListLabel")}
           technologies={visibleTechnologies}
+          isInView={isInView}
         />
       </div>
     </div>

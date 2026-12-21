@@ -5,12 +5,14 @@ interface TechnologyListProps {
   activeFilter: StackFilter;
   ariaLabel: string;
   technologies: Technology[];
+  isInView: boolean;
 }
 
 export default function TechnologyList({
   activeFilter,
   ariaLabel,
   technologies,
+  isInView,
 }: TechnologyListProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const animationsRef = useRef<Animation[]>([]);
@@ -19,7 +21,12 @@ export default function TechnologyList({
     animationsRef.current.forEach((animation) => animation.cancel());
     animationsRef.current = [];
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      !isInView ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
     const items = listRef.current?.querySelectorAll("li");
     if (!items) return;
@@ -43,7 +50,7 @@ export default function TechnologyList({
       animationsRef.current.forEach((animation) => animation.cancel());
       animationsRef.current = [];
     };
-  }, [activeFilter, technologies]);
+  }, [activeFilter, isInView, technologies]);
 
   return (
     <ul

@@ -409,12 +409,19 @@ export default function ParticleMonogram({ label }: ParticleMonogramProps) {
       }
     };
 
+    const handleVisibilityChange = () => {
+      pointer.active = false;
+      if (document.hidden) stopAnimation();
+      else startAnimation();
+    };
+
     const resizeObserver = new ResizeObserver(rebuildParticles);
 
     button.addEventListener("pointermove", handlePointerMove);
     button.addEventListener("pointerleave", handlePointerLeave);
     button.addEventListener("click", handleClick);
     reducedMotionQuery.addEventListener("change", handleMotionPreference);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     const initialize = async () => {
       try {
@@ -438,6 +445,7 @@ export default function ParticleMonogram({ label }: ParticleMonogramProps) {
       button.removeEventListener("pointerleave", handlePointerLeave);
       button.removeEventListener("click", handleClick);
       reducedMotionQuery.removeEventListener("change", handleMotionPreference);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 

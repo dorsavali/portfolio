@@ -1,71 +1,81 @@
-import { Download, Mail } from "lucide-react";
-import Button from "../../common/Button";
+import { useEffect, useRef, useState } from "react";
+import SectionHeading from "@/components/common/SectionHeading";
+import { useI18n } from "@/i18n";
+import ContactActions from "./ContactActions";
+import ContactClipboard from "./ContactClipboard";
+import "./ContactSection.css";
 
 export default function Contact() {
-  const handleDownloadCV = () => {
-    const link = document.createElement("a");
+  const { locale, t } = useI18n();
+  const sectionRef = useRef<HTMLElement>(null);
+  const periodRef = useRef<HTMLSpanElement>(null);
+  const [isInView, setIsInView] = useState(false);
+  const showPeriod = locale !== "fa";
 
-    link.href = "/document/DorsaValliCV.pdf";
-    link.download = "/document/DorsaValliCV.pdf";
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) {
+      setIsInView(true);
+      return;
+    }
 
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIsInView(true);
+        observer.unobserve(entry.target);
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -2% 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  const pulsePeriod = () => {
+    const period = periodRef.current;
+    if (!period) return;
+    period.classList.remove("is-answering");
+    void period.offsetWidth;
+    period.classList.add("is-answering");
   };
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="bg-white pb-10 font-[geo] sm:py-24 lg:py-5"
+      className="site-container contact motion-ready"
+      aria-labelledby="contact-heading"
     >
-      <div className="site-container">
-        <div className="relative overflow-hidden rounded-[36px] bg-primary px-6 py-16 text-center text-white sm:px-10 sm:py-20 lg:px-20 lg:py-10">
-          <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-white/10 blur-[90px]" />
-          <div className="pointer-events-none absolute -bottom-28 -right-20 h-72 w-72 rounded-full bg-white/10 blur-[100px]" />
+      <SectionHeading id="contact-label" className="section-label">
+        {t("contact.heading")}
+      </SectionHeading>
 
-          <div className="relative mx-auto max-w-4xl">
-            <span className="text-sm font-medium font-[geo] uppercase tracking-[0.3em] text-white/70 font-[geo]">
-              Get In Touch
-            </span>
-
-            <h2 className="mt-5 text-xl font-bold leading-tight sm:text-5xl lg:text-3xl font-[geo]">
-              Let&apos;s build something
-              <span className="block">amazing together.</span>
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl text-[12px] leading-8 text-white/75 sm:text-lg font-[geo]">
-              I&apos;m always open to discussing new projects, creative ideas
-              and opportunities to create modern digital experiences.
-            </p>
-
-            <div className="mt-10 flex flex-nowrap items-center justify-center gap-2">
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=dorsavalli.dev@gmail.com&su=Portfolio%20Contact"
-                target="_blank"
-                rel="noreferrer"
-                className="w-36 sm:w-40"
-              >
-                <Button
-                  type="button"
-                  className="flex w-full items-center justify-center gap-2 whitespace-nowrap px-3 py-2 text-sm hover:bg-primary-hover"
-                >
-                  <Mail className="h-4 w-4 shrink-0" />
-                  Send Email
-                </Button>
-              </a>
-
-              <Button
-                variant="outline"
-                className="flex w-36 items-center justify-center gap-2 whitespace-nowrap border-white/70 px-3 py-2 text-sm text-white hover:bg-white/10 sm:w-40"
-                onClick={handleDownloadCV}
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                Download CV
-              </Button>
-            </div>
-          </div>
-        </div>
+      <div className={`contact-copy reveal${isInView ? " in-view" : ""}`}>
+        <h2 id="contact-heading" className="contact-headline">
+          {t("contact.headline")}
+          {showPeriod && (
+            <span
+              ref={periodRef}
+              className="contact-period"
+              aria-hidden="true"
+            />
+          )}
+        </h2>
+        <ContactActions
+          emailLabel={t("contact.emailMe")}
+          onInteraction={pulsePeriod}
+        />
       </div>
+
+      <ContactClipboard
+        copyLabel={t("contact.copyEmail")}
+        copiedLabel={t("contact.emailCopied")}
+        errorLabel={t("contact.copyError")}
+        isInView={isInView}
+        onInteraction={pulsePeriod}
+        onCopied={pulsePeriod}
+      />
     </section>
   );
 }

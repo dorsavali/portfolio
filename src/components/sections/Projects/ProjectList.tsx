@@ -85,14 +85,16 @@ export default function ProjectList({
               <Chevron className="mobile-chevron" />
             </button>
 
-            <ProjectDetails
-              id={`mobile-project-${project.id}`}
-              isOpen={mobileExpanded === index}
-              locale={locale}
-              project={project}
-              labels={labels}
-              mobile
-            />
+            {isMobile && (
+              <ProjectDetails
+                id={`mobile-project-${project.id}`}
+                isOpen={mobileExpanded === index}
+                locale={locale}
+                project={project}
+                labels={labels}
+                mobile
+              />
+            )}
           </article>
         );
       })}

@@ -1,0 +1,281 @@
+.section-rail {
+  --progress: 0;
+  position: fixed;
+  right: 1.0625rem;
+  top: 50%;
+  z-index: 35;
+  display: flex;
+  height: 12.75rem;
+  padding: 0.4375rem 0.625rem 0.4375rem 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+  isolation: isolate;
+  direction: ltr;
+  transform: translateY(-50%);
+}
+
+.rail-track {
+  position: absolute;
+  right: 0;
+  top: 1.0625rem;
+  bottom: 1.0625rem;
+  width: 0.1875rem;
+  border-radius: var(--radius-standard);
+  overflow: visible;
+  background: #d7d9de;
+  pointer-events: none;
+}
+
+.rail-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-standard);
+  background: var(--accent);
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+  transition: transform 200ms linear;
+}
+
+.rail-thumb {
+  position: absolute;
+  top: calc((100% - 1.5rem) * var(--progress));
+  left: -0.0625rem;
+  width: 0.3125rem;
+  height: 1.5rem;
+  border-radius: var(--radius-standard);
+  background: var(--accent);
+  transition: top 200ms linear;
+}
+
+.rail-link {
+  position: relative;
+  display: flex;
+  width: 2.125rem;
+  height: 2.9375rem;
+  border-radius: var(--radius-standard);
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--foreground);
+  text-decoration: none;
+  outline-offset: 0.0625rem;
+}
+
+.rail-mark {
+  display: block;
+  width: 0.75rem;
+  height: 0.125rem;
+  border-radius: var(--radius-standard);
+  flex-shrink: 0;
+  background: #999ca5;
+  transition:
+    width 380ms var(--motion-ease),
+    height 250ms ease,
+    background 250ms ease;
+}
+
+.rail-link[aria-current="location"] .rail-mark {
+  width: 1.5625rem;
+  height: 0.25rem;
+  background: var(--accent);
+}
+
+.rail-link:is(:hover, :focus-visible) .rail-mark {
+  width: 1.75rem;
+  background: var(--accent);
+}
+
+.rail-label {
+  position: absolute;
+  right: calc(100% + 0.125rem);
+  top: 50%;
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-standard);
+  background: var(--surface);
+  box-shadow: 0 0.25rem 1.25rem rgb(17 23 36 / 4%);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.5625rem, -50%) scale(0.96);
+  transform-origin: right center;
+  transition:
+    opacity 190ms ease,
+    transform 360ms var(--motion-ease);
+}
+
+.rail-link:is(:hover, :focus-visible) .rail-label {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
+}
+
+.rail-link:not(:hover):not(:focus-visible) .rail-label {
+  opacity: 0;
+  transform: translate(0.5625rem, -50%) scale(0.96);
+}
+
+.rail-link[aria-current="location"] .rail-label {
+  color: var(--accent-dark);
+}
+
+[lang="fa"] .rail-label {
+  font-family: var(--font-persian);
+  direction: rtl;
+}
+
+@media (min-width: 42.5625rem) and (max-width: 61.25rem) {
+  .section-rail {
+    right: 0.4375rem;
+  }
+}
+
+@media (max-width: 42.5rem) {
+  .section-rail {
+    position: fixed;
+    right: auto;
+    bottom: calc(0.625rem + env(safe-area-inset-bottom));
+    left: 50%;
+    top: auto;
+    display: flex;
+    width: min(21.5625rem, calc(100vw - 1.625rem));
+    height: 3.1875rem;
+    padding: 0.3125rem 0.75rem 0.375rem;
+    border-radius: var(--radius-standard);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.1875rem;
+    background: rgb(253 253 254 / 94%);
+    box-shadow:
+      0 0.3125rem 1.875rem rgb(17 23 36 / 10%),
+      0 0 0 0.0625rem rgb(17 23 36 / 4%);
+    backdrop-filter: blur(0.875rem);
+    -webkit-backdrop-filter: blur(0.875rem);
+    transform: translateX(-50%);
+  }
+
+  .rail-track {
+    top: 0;
+    right: 1.375rem;
+    bottom: auto;
+    left: 1.375rem;
+    width: auto;
+    height: 0.1875rem;
+    background: #e4e5e9;
+  }
+
+  .rail-progress {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+  }
+
+  .rail-thumb {
+    top: -0.0625rem;
+    left: calc((100% - 1.1875rem) * var(--progress));
+    width: 1.1875rem;
+    height: 0.3125rem;
+    transition: left 200ms linear;
+  }
+
+  .rail-link {
+    width: auto;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0.25rem 0.125rem;
+    flex: 1;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .rail-mark {
+    width: 0.75rem;
+    height: 0.125rem;
+    margin-top: 0.1875rem;
+    transition:
+      width 380ms var(--motion-ease),
+      background 250ms ease;
+  }
+
+  .rail-link[aria-current="location"] .rail-mark {
+    width: 1.375rem;
+    height: 0.125rem;
+    background: var(--accent);
+  }
+
+  .rail-link:is(:hover, :focus-visible) .rail-mark {
+    width: 0.75rem;
+  }
+
+  .rail-link[aria-current="location"]:is(:hover, :focus-visible) .rail-mark {
+    width: 1.375rem;
+  }
+
+  .rail-link .rail-label,
+  .rail-link:hover .rail-label,
+  .rail-link:focus-visible .rail-label,
+  .rail-link:not(:hover):not(:focus-visible) .rail-label,
+  .rail-link[aria-current="location"] .rail-label {
+    position: static;
+    display: block;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--foreground);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-rail .rail-link[aria-current="location"] .rail-label {
+    color: var(--accent-dark);
+  }
+
+  [dir="rtl"] .section-rail {
+    direction: rtl;
+  }
+
+  [dir="rtl"] .rail-progress {
+    right: 0;
+    left: auto;
+    transform-origin: right;
+  }
+
+  [dir="rtl"] .rail-thumb {
+    right: calc((100% - 1.1875rem) * var(--progress));
+    left: auto;
+    transition: right 200ms linear;
+  }
+}
+
+@media (max-width: 21.875rem) {
+  .section-rail {
+    width: calc(100vw - 1.25rem);
+    padding-inline: 0.4375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-progress,
+  .rail-thumb,
+  .rail-mark,
+  .rail-label {
+    transition: none;
+  }
+}

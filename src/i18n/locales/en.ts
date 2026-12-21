@@ -2,6 +2,8 @@ const en = {
   "language.name": "English",
   "language.selectorLabel": "Select language",
   "navigation.home": "Home",
+  "navigation.work": "Work",
+  "navigation.mainLabel": "Main navigation",
   "navigation.services": "Services",
   "navigation.projects": "Projects",
   "navigation.about": "About",
@@ -36,6 +38,15 @@ const en = {
   "about.filterTools": "Tools",
   "about.filterGroupLabel": "Filter technologies",
   "about.technologyListLabel": "Displayed technologies",
+  "contact.heading": "Contact",
+  "contact.headline": "Open to new opportunities",
+  "contact.emailMe": "Email me",
+  "contact.copyEmail": "Copy email address",
+  "contact.emailCopied": "Email copied",
+  "contact.copyError": "Could not copy. Use the Email me link.",
+  "footer.email": "Email",
+  "footer.backToTop": "Back to top",
+  "footer.socialLinks": "Social links",
 } as const;
 
 export type MessageKey = keyof typeof en;

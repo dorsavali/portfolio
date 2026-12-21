@@ -125,7 +125,6 @@ export const selectedProjects: SelectedProject[] = [
     backgroundColor: "#E3DDEB",
     technologies: ["React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://aistack.dorsavalli.com/",
-    githubUrl: "https://github.com/Dorsavali/AIStack",
     liveAction: "website",
   },
   {

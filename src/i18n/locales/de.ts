@@ -3,7 +3,9 @@ import type { MessageKey } from "./en";
 const de = {
   "language.name": "Deutsch",
   "language.selectorLabel": "Sprache auswählen",
-  "navigation.home": "Startseite",
+  "navigation.home": "Start",
+  "navigation.work": "Projekte",
+  "navigation.mainLabel": "Hauptnavigation",
   "navigation.services": "Leistungen",
   "navigation.projects": "Projekte",
   "navigation.about": "Über mich",
@@ -39,6 +41,16 @@ const de = {
   "about.filterTools": "Werkzeuge",
   "about.filterGroupLabel": "Technologien filtern",
   "about.technologyListLabel": "Angezeigte Technologien",
+  "contact.heading": "Kontakt",
+  "contact.headline": "Offen für neue Möglichkeiten",
+  "contact.emailMe": "E-Mail schreiben",
+  "contact.copyEmail": "E-Mail-Adresse kopieren",
+  "contact.emailCopied": "E-Mail-Adresse kopiert",
+  "contact.copyError":
+    "Kopieren fehlgeschlagen. Nutzen Sie den E-Mail-Link.",
+  "footer.email": "E-Mail",
+  "footer.backToTop": "Nach oben",
+  "footer.socialLinks": "Soziale Links",
 } as const satisfies Record<MessageKey, string>;
 
 export default de;

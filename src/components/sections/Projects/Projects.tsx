@@ -67,6 +67,7 @@ export default function Projects() {
   useEffect(() => {
     const gallery = galleryRef.current;
     if (!gallery) return;
+    let disposed = false;
 
     const updateGalleryLimit = () => {
       const triggers = Array.from(
@@ -92,10 +93,15 @@ export default function Projects() {
 
     const resizeObserver = new ResizeObserver(updateGalleryLimit);
     resizeObserver.observe(gallery);
-    void document.fonts.ready.then(updateGalleryLimit);
+    void document.fonts.ready.then(() => {
+      if (!disposed) updateGalleryLimit();
+    });
     updateGalleryLimit();
 
-    return () => resizeObserver.disconnect();
+    return () => {
+      disposed = true;
+      resizeObserver.disconnect();
+    };
   }, [locale]);
 
   useEffect(() => {
@@ -190,15 +196,17 @@ export default function Projects() {
           labels={labels}
         />
 
-        <ProjectPreview
-          projects={selectedProjects}
-          locale={locale}
-          activeProject={activeProject}
-          expandedProject={expandedProject}
-          isInView={isInView}
-          onToggle={handleStageToggle}
-          labels={labels}
-        />
+        {!isMobile && (
+          <ProjectPreview
+            projects={selectedProjects}
+            locale={locale}
+            activeProject={activeProject}
+            expandedProject={expandedProject}
+            isInView={isInView}
+            onToggle={handleStageToggle}
+            labels={labels}
+          />
+        )}
       </div>
     </section>
   );

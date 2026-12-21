@@ -4,6 +4,8 @@ const fa = {
   "language.name": "فارسی",
   "language.selectorLabel": "انتخاب زبان",
   "navigation.home": "خانه",
+  "navigation.work": "پروژه‌ها",
+  "navigation.mainLabel": "منوی اصلی",
   "navigation.services": "خدمات",
   "navigation.projects": "پروژه‌ها",
   "navigation.about": "درباره من",
@@ -39,6 +41,15 @@ const fa = {
   "about.filterTools": "ابزارها",
   "about.filterGroupLabel": "فیلتر تکنولوژی‌ها",
   "about.technologyListLabel": "تکنولوژی‌های نمایش‌داده‌شده",
+  "contact.heading": "تماس",
+  "contact.headline": "آماده فرصت‌های جدید",
+  "contact.emailMe": "ارسال ایمیل",
+  "contact.copyEmail": "کپی آدرس ایمیل",
+  "contact.emailCopied": "آدرس ایمیل کپی شد",
+  "contact.copyError": "کپی نشد؛ از لینک ارسال ایمیل استفاده کنید.",
+  "footer.email": "ایمیل",
+  "footer.backToTop": "بازگشت به بالا",
+  "footer.socialLinks": "لینک‌های اجتماعی",
 } as const satisfies Record<MessageKey, string>;
 
 export default fa;
